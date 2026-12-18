@@ -194,9 +194,10 @@ with tab_gate:
 # ------------------------------------------------------------------ 5. one metric
 with tab_metric:
     st.subheader("Could one metric measure correctness?")
-    st.caption("Each check is used alone and compared with a human expert's verdicts "
-               "(data/human_labels.csv). The expert marked 12 of the 50 answers wrong.")
     labels = pd.read_csv(pathlib.Path(__file__).parent / "data" / "human_labels.csv")
+    st.caption("Each check is used alone and compared with the reference labels "
+               f"(data/human_labels.csv), which mark {(labels.human_verdict == 'FAIL').sum()} "
+               f"of the {len(labels)} answers wrong.")
     both = pd.concat([run_exam("v1").assign(run_id="baseline"),
                       run_exam("v2").assign(run_id="candidate")])
     d = both.merge(labels, on=["run_id", "case_id"])
