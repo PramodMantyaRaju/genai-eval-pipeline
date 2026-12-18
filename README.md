@@ -21,6 +21,8 @@ later held the airline responsible. This project shows the evaluation system tha
 class of failure automatically: an unfaithful answer that contradicts its own source.
 
 The chatbot here belongs to **SkyWay Air, a fictional airline** with five short policy documents.
+No external dataset is used: all data is synthetic and was created for this project
+(see [Data and sources](#data-and-sources)).
 
 ![Architecture](docs/architecture.png)
 
@@ -124,9 +126,9 @@ Testing the live demo with free-form questions then exposed two more issues:
 
 - **Small, synthetic dataset.** 25 cases over 5 short policies. Real systems need hundreds of
   cases per risk area.
-- **Human labels were written by the author** for this demo, reading each answer as a policy
-  expert would. Perfect kappa on 50 labels of a small synthetic set does not mean the judge is
-  perfect. Expect lower agreement with a real LLM and real experts.
+- **The "human" labels are AI-generated stand-ins,** not judgments from independent policy experts
+  (see [Data and sources](#data-and-sources)). High kappa on 50 labels of a small synthetic set does
+  not mean the judge is perfect. Expect lower agreement with a real LLM and real experts.
 - **The offline judge is a stand-in.** It handles direct contradictions and invented claims well,
   but it is not a language model and will miss subtler reasoning errors.
 - **Retrieval is word-based (TF-IDF).** It cannot match synonyms. "Can I bring my cat on a 10 hour
@@ -134,6 +136,48 @@ Testing the live demo with free-form questions then exposed two more issues:
   correctly. Embeddings (`EMBEDDINGS=st` or an LLM-era retriever) are the fix.
 - **v2's failures are simulated offline** so the demo is reproducible. With `BACKEND=ollama`, a
   real model decides how badly the "be generous" prompt regresses.
+
+## Data and sources
+
+### Where the story comes from
+
+The motivating incident is a real case: **Moffatt v. Air Canada, 2024 BCCRT 149**, decided by
+British Columbia's Civil Resolution Tribunal on February 14, 2024. After his grandmother died in
+November 2022, Jake Moffatt asked Air Canada's website chatbot about bereavement fares. It told
+him he could apply for the reduced fare within 90 days after travel; the airline's policy did not
+allow that, and its own bereavement page, which the chatbot linked to, said so. The tribunal
+held Air Canada liable for negligent misrepresentation and ordered it to pay CA$812.02.
+
+Coverage used for this summary:
+
+- American Bar Association, Business Law Today, [B.C. tribunal confirms companies remain liable for information provided by AI chatbot](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/) (February 2024)
+- CBC News, [Air Canada found liable for chatbot's bad advice on plane tickets](https://www.cbc.ca/amp/1.7116416) (February 2024)
+- CTV News, [Air Canada's chatbot gave a B.C. man the wrong information. Now the airline has to pay for the mistake](https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/) (February 2024)
+- The Register, [report on the tribunal ruling](https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/) (February 15, 2024)
+- Skift, [Air Canada ordered to pay for its chatbot's false info](https://skift.com/2024/02/16/air-canada-ordered-to-pay-for-its-chatbots-false-info/amp/) (February 16, 2024)
+
+This project does not use any Air Canada data, text or branding. SkyWay Air and its policies are
+invented, and the bereavement test case is modeled on the kind of question in the case above.
+
+### Datasets
+
+**No external datasets were used.** Every data file was created for this project by
+**Pramod Mantya Raju, with AI assistance (Claude by Anthropic)**:
+
+| File | What it is | How it was made |
+| --- | --- | --- |
+| `data/policies/*.md` | Five policy documents for the fictional SkyWay Air (bereavement, refunds, baggage, changes, pets) | Written for this project; typical airline-style rules, not copied from any real airline |
+| `data/golden.jsonl` | 25 evaluation cases: question, reference answer, forbidden phrases, category, risk tier | Written for this project, including synthetic and adversarial variants |
+| `data/human_labels.csv` | 50 PASS/FAIL and 1–5 faithfulness labels on the bot's answers, used to calibrate the judge | **AI-generated** by reading each answer as a policy expert would. They stand in for expert labels and were not produced by independent human experts. One label was updated after a retrieval fix changed the answer (noted in the file) |
+
+To use this pipeline for real, replace these files with your own policies, questions written by
+domain experts, and labels from at least two independent human reviewers.
+
+### Open-source tools
+
+Python, pydantic, scikit-learn, NLTK, NumPy, pandas, DuckDB, Rich, pytest, Streamlit and
+[stlite](https://github.com/whitphx/stlite) (Streamlit in the browser via Pyodide). The optional
+LLM mode uses [Ollama](https://ollama.com) with open-weight models.
 
 ## Project layout
 
