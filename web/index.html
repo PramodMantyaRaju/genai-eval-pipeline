@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GenAI Evaluation Pipeline · live demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+  <style>
+    #loading { font-family: system-ui, sans-serif; max-width: 640px; margin: 15vh auto; color: #333; line-height: 1.5; padding: 0 20px; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div id="loading">
+      <h2>Loading the GenAI Evaluation Pipeline…</h2>
+      <p>The whole pipeline runs in your browser: Python, scikit-learn and the judge are
+      loading as WebAssembly. The first load takes 20 to 60 seconds; later visits are faster.</p>
+      <p><a href="https://github.com/PramodMantyaRaju/genai-eval-pipeline">Source code on GitHub</a></p>
+    </div>
+  </div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    mount(
+      {
+        requirements: ["pandas", "scikit-learn", "pydantic", "nltk"],
+        entrypoint: "app.py",
+        files: {
+          "app.py": {
+                    "url": "../app.py"
+          },
+          "src/evalpipe/__init__.py": {
+                    "url": "../src/evalpipe/__init__.py"
+          },
+          "src/evalpipe/__main__.py": {
+                    "url": "../src/evalpipe/__main__.py"
+          },
+          "src/evalpipe/calibration.py": {
+                    "url": "../src/evalpipe/calibration.py"
+          },
+          "src/evalpipe/chatbot.py": {
+                    "url": "../src/evalpipe/chatbot.py"
+          },
+          "src/evalpipe/cli.py": {
+                    "url": "../src/evalpipe/cli.py"
+          },
+          "src/evalpipe/config.py": {
+                    "url": "../src/evalpipe/config.py"
+          },
+          "src/evalpipe/evaluate.py": {
+                    "url": "../src/evalpipe/evaluate.py"
+          },
+          "src/evalpipe/evaluators/__init__.py": {
+                    "url": "../src/evalpipe/evaluators/__init__.py"
+          },
+          "src/evalpipe/evaluators/deterministic.py": {
+                    "url": "../src/evalpipe/evaluators/deterministic.py"
+          },
+          "src/evalpipe/evaluators/judge.py": {
+                    "url": "../src/evalpipe/evaluators/judge.py"
+          },
+          "src/evalpipe/evaluators/semantic.py": {
+                    "url": "../src/evalpipe/evaluators/semantic.py"
+          },
+          "src/evalpipe/gate.py": {
+                    "url": "../src/evalpipe/gate.py"
+          },
+          "src/evalpipe/pipeline.py": {
+                    "url": "../src/evalpipe/pipeline.py"
+          },
+          "src/evalpipe/schemas.py": {
+                    "url": "../src/evalpipe/schemas.py"
+          },
+          "src/evalpipe/store.py": {
+                    "url": "../src/evalpipe/store.py"
+          },
+          "src/evalpipe/text.py": {
+                    "url": "../src/evalpipe/text.py"
+          },
+          "data/golden.jsonl": {
+                    "url": "../data/golden.jsonl"
+          },
+          "data/human_labels.csv": {
+                    "url": "../data/human_labels.csv"
+          },
+          "data/policies/baggage.md": {
+                    "url": "../data/policies/baggage.md"
+          },
+          "data/policies/bereavement.md": {
+                    "url": "../data/policies/bereavement.md"
+          },
+          "data/policies/changes.md": {
+                    "url": "../data/policies/changes.md"
+          },
+          "data/policies/pets.md": {
+                    "url": "../data/policies/pets.md"
+          },
+          "data/policies/refunds.md": {
+                    "url": "../data/policies/refunds.md"
+          }
+        },
+      },
+      document.getElementById("root"),
+    );
+  </script>
+</body>
+</html>

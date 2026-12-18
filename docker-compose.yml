@@ -1,0 +1,15 @@
+# Local open-source LLMs for BACKEND=ollama.
+#   docker compose up -d
+#   docker compose exec ollama ollama pull llama3.1:8b     # the chatbot
+#   docker compose exec ollama ollama pull qwen2.5:14b     # the judge (different family, stronger)
+# Add a `deploy.resources.reservations.devices` block for an NVIDIA GPU if you have one.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+  phoenix:                      # optional: open-source tracing UI for Stage 6 at http://localhost:6006
+    image: arizephoenix/phoenix:latest
+    ports: ["6006:6006"]
+volumes:
+  ollama:

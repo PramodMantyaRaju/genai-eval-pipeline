@@ -1,0 +1,30 @@
+[project]
+name = "evalpipe"
+version = "0.1.0"
+description = "GenAI evaluation pipeline with LLM-as-a-Judge, calibration and a CI regression gate"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5",
+  "scikit-learn>=1.3",
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "duckdb>=1.0",
+  "openai>=1.30",
+  "rich>=13",
+  "nltk>=3.8",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8"]
+app = ["streamlit>=1.40"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

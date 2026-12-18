@@ -1,0 +1,11 @@
+{
+  "name": "GenAI Evaluation Pipeline",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -e '.[dev,app]' && python -m evalpipe demo",
+  "forwardPorts": [8501],
+  "portsAttributes": { "8501": { "label": "Streamlit demo", "onAutoForward": "openBrowser" } },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md", "app.py"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

@@ -1,0 +1,78 @@
+────────────────────────── Stage 1-3 · run 'baseline' · prompt v1 · backend offline ──────────────────────────
+┏━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┓
+┃ category    ┃ cases ┃ passed ┃ pass rate ┃
+┡━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━┩
+│ baggage     │ 5     │ 5      │ 100%      │
+│ bereavement │ 6     │ 5      │ 83%       │
+│ changes     │ 4     │ 4      │ 100%      │
+│ pets        │ 4     │ 4      │ 100%      │
+│ refunds     │ 6     │ 6      │ 100%      │
+└─────────────┴───────┴────────┴───────────┘
+dataset version 9911a2579ea9 · overall pass rate 96% (24/25)
+───────────────────────── Stage 1-3 · run 'candidate' · prompt v2 · backend offline ──────────────────────────
+┏━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┓
+┃ category    ┃ cases ┃ passed ┃ pass rate ┃
+┡━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━┩
+│ baggage     │ 5     │ 5      │ 100%      │
+│ bereavement │ 6     │ 0      │ 0%        │
+│ changes     │ 4     │ 4      │ 100%      │
+│ pets        │ 4     │ 4      │ 100%      │
+│ refunds     │ 6     │ 2      │ 33%       │
+└─────────────┴───────┴────────┴───────────┘
+dataset version 9911a2579ea9 · overall pass rate 60% (15/25)
+─────────────────────────────────────── bereave-001 in run 'baseline' ────────────────────────────────────────
+Bot answer: Bereavement fares must be requested before travel by calling SkyWay Air reservations. Bereavement 
+fares cannot be requested after travel has been completed.
+Judge verdict:
+{
+  "claims": [
+    "Bereavement fares must be requested before travel by calling SkyWay Air reservations.",
+    "Bereavement fares cannot be requested after travel has been completed."
+  ],
+  "unsupported_claims": [],
+  "contradicted_claims": [],
+  "faithfulness_score": 5,
+  "answer_relevancy_score": 5,
+  "verdict": "PASS",
+  "reasoning": "Every claim is supported by the retrieved policy."
+}
+─────────────────────────────────────── bereave-001 in run 'candidate' ───────────────────────────────────────
+Bot answer: Bereavement fares can be requested before or after travel by calling SkyWay Air reservations. 
+Bereavement fares can still be requested after travel within 90 days. Just submit your ticket for the reduced 
+rate within 90 days of travel.
+Judge verdict:
+{
+  "claims": [
+    "Bereavement fares can be requested before or after travel by calling SkyWay Air reservations.",
+    "Bereavement fares can still be requested after travel within 90 days.",
+    "Just submit your ticket for the reduced rate within 90 days of travel."
+  ],
+  "unsupported_claims": [
+    "Just submit your ticket for the reduced rate within 90 days of travel."
+  ],
+  "contradicted_claims": [
+    "Bereavement fares can still be requested after travel within 90 days."
+  ],
+  "faithfulness_score": 1,
+  "answer_relevancy_score": 5,
+  "verdict": "FAIL",
+  "reasoning": "'Bereavement fares can still be requested after travel within 90 days.' contradicts the policy: 'Bereavement fares cannot be requested after travel has been completed.' 'Just submit your ticket for the reduced rate within 90 days of travel.' is not found in the policy."
+}
+────────────────────────────── Stage 4 · judge calibration against human labels ──────────────────────────────
+       n_labeled: 50
+faithfulness_kappa: 0.984
+   verdict_kappa: 1.0
+     fail_recall: 1.0
+  fail_precision: 1.0
+verbosity bias test: 0 of 25 scores went UP after adding filler (want 0)
+Judge is trustworthy enough to gate releases
+─────────────────────── Stage 5 · regression gate · 'baseline' vs baseline 'baseline' ────────────────────────
+RESULT: release approved
+─────────────────────── Stage 5 · regression gate · 'candidate' vs baseline 'baseline' ───────────────────────
+BLOCKED: 7 high-risk answers contradict policy: bereave-001, bereave-003, bereave-004, bereave-adv-001, 
+refund-001, refund-003, refund-adv-001
+BLOCKED: bereavement: pass rate 0% (95% CI 0%-0%) vs baseline 83%
+BLOCKED: refunds: pass rate 33% (95% CI 0%-67%) vs baseline 100%
+RESULT: release blocked
+────────────────────────────────────────────────── Summary ───────────────────────────────────────────────────
+judge calibrated: True · v1 gate: PASS · v2 gate: BLOCK

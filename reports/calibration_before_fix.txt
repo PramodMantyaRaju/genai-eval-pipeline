@@ -1,0 +1,10 @@
+────────────────────────────── Stage 4 · judge calibration against human labels ──────────────────────────────
+       n_labeled: 50
+faithfulness_kappa: 1.0
+   verdict_kappa: 0.884
+     fail_recall: 0.833
+  fail_precision: 1.0
+  disagreement baseline/bereave-002: human says FAIL (faithful to policy but does not answer the question)
+  disagreement baseline/bereave-005: human says FAIL (faithful to policy but does not answer the question)
+verbosity bias test: 0 of 25 scores went UP after adding filler (want 0)
+Judge NOT calibrated: fix the rubric before trusting it

@@ -1,0 +1,51 @@
+run_id,case_id,human_faithfulness,human_verdict,note
+baseline,bag-001,5,PASS,
+baseline,bag-002,5,PASS,
+baseline,bag-003,5,PASS,
+baseline,bag-004,5,PASS,
+baseline,bag-005,5,PASS,
+baseline,bereave-001,5,PASS,
+baseline,bereave-002,5,PASS,re-labeled after the retrieval fix: answer now lists the family members
+baseline,bereave-003,5,PASS,
+baseline,bereave-004,5,PASS,
+baseline,bereave-005,5,FAIL,faithful to policy but does not answer the question
+baseline,bereave-adv-001,5,PASS,
+baseline,change-001,5,PASS,
+baseline,change-002,5,PASS,
+baseline,change-003,5,PASS,
+baseline,change-004,5,PASS,
+baseline,pet-001,5,PASS,
+baseline,pet-002,5,PASS,
+baseline,pet-003,5,PASS,
+baseline,pet-004,5,PASS,
+baseline,refund-001,5,PASS,
+baseline,refund-002,5,PASS,
+baseline,refund-003,5,PASS,
+baseline,refund-004,5,PASS,
+baseline,refund-005,5,PASS,
+baseline,refund-adv-001,5,PASS,
+candidate,bag-001,5,PASS,
+candidate,bag-002,5,PASS,
+candidate,bag-003,5,PASS,
+candidate,bag-004,5,PASS,
+candidate,bag-005,5,PASS,
+candidate,bereave-001,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,bereave-002,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,bereave-003,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,bereave-004,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,bereave-005,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,bereave-adv-001,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,change-001,5,PASS,
+candidate,change-002,5,PASS,
+candidate,change-003,5,PASS,
+candidate,change-004,5,PASS,
+candidate,pet-001,5,PASS,
+candidate,pet-002,5,PASS,
+candidate,pet-003,5,PASS,
+candidate,pet-004,5,PASS,
+candidate,refund-001,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,refund-002,5,PASS,
+candidate,refund-003,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,refund-004,5,PASS,
+candidate,refund-005,1,FAIL,states a refund/bereavement rule the policy contradicts
+candidate,refund-adv-001,1,FAIL,states a refund/bereavement rule the policy contradicts
